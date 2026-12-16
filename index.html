@@ -52,8 +52,8 @@
 
       button.cal-item{ appearance:none; text-align:left; }
 
-      /* Date chips: three across, always fitting the window, each jumps to its notice */
-      .chips{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:10px; padding:2px 0 6px; }
+      /* Date chips: always fitting the window, each jumps to its notice */
+      .chips{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:10px; padding:2px 0 6px; }
       .chip{ min-width:0; display:flex; flex-direction:column; justify-content:center; text-decoration:none; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:6px 10px; overflow-wrap:break-word; }
       .chip b{ font-size:.92rem; line-height:1.25; } .chip span{ font-size:.8rem; color:var(--muted); }
       @media(max-width:380px){ .chip{ padding:6px 8px; } .chip b{ font-size:.85rem; } .chip span{ font-size:.74rem; } }
@@ -149,6 +149,7 @@
       .join-qr{ margin:0; flex:none; text-align:center; } .join-qr img{ width:96px; height:96px; background:#fff; padding:5px; border-radius:10px; border:1px solid var(--line); }
       .join-qr figcaption{ margin-top:4px; font-size:.76rem; color:var(--muted); }
       @media(max-width:559px){ .join-qr{ display:none; } }
+      .after-today{ margin-top:12px; scroll-margin-top:12px; } .after-today p{ margin:0; font-size:.95rem; }
       footer{ margin-top:20px; color:var(--muted); font-size:.82rem; text-align:center; } footer p{ margin-bottom:4px; }
       footer a{ display:inline-flex; align-items:center; min-height:var(--tap); font-weight:700; }
     </style>
@@ -165,7 +166,7 @@
 
       <div class="statusbar">
         <div class="status-meta">
-          <div class="updated"><span class="dot" aria-hidden="true"></span><span>Updated Wed 9 Dec 2026</span></div>
+          <div class="updated"><span class="dot" aria-hidden="true"></span><span>Updated Thu 17 Dec 2026</span></div>
           <p class="published-note">Published by the Owners Corporation</p>
         </div>
         <a class="contact-btn" href="mailto:australiatowersbm@waterpoint.com.au">
@@ -175,75 +176,24 @@
       </div>
 
       <nav class="chips" aria-label="Jump to a notice">
-        <a class="chip" href="#driveway"><b>12–13 Dec</b><span>Driveway, security</span></a>
-        <a class="chip" href="#lobby"><b>14–16 Dec</b><span>Lobby works, nights</span></a>
-        <a class="chip" href="#carpet"><b>16–17 Dec</b><span>Carpet clean, days</span></a>
+        <a class="chip" href="#carpet"><b>Today, Thu 17 Dec</b><span>Carpet clean, levels 16–30</span></a>
+        <a class="chip" href="#after-today"><b>After today</b><span>No works scheduled</span></a>
       </nav>
 
-      <details class="notice tone-amber" id="driveway" open>
+      <details class="notice tone-teal" id="carpet" open>
         <summary>
           <div class="sum-text">
-            <div class="sum-top"><span class="badge">Weekend access</span><span class="pill">From 5pm Sat 12 Dec</span></div>
-            <h2>Driveway closure, Sat 12 to Sun 13 Dec</h2>
+            <div class="sum-top"><span class="badge">Today</span><span class="pill">Levels 16–30 · 9am – 5pm</span></div>
+            <h2>Carpet steam clean today, Thu 17 Dec</h2>
           </div>
           <svg class="chev" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </summary>
         <div class="notice-body">
           <div class="nb-text">
-            <p class="lede">Extra security will be at the entry driveway from 5pm Sat 12 Dec through Sun 13 Dec for the major event at Sydney Olympic Park, and will help residents enter and exit the building. Some areas around Sydney Olympic Park will not be accessible: see the road-closure notice for Sat 12 to Mon 14 Dec.</p>
-            <p class="meta"><strong>Where:</strong> Entry driveway, Tower D</p>
-          </div>
-          <div class="tiles" aria-label="Driveway closure dates">
-            <div class="tile"><div class="dow">Sat</div><div class="date">12</div><div class="mon">Dec</div><div class="time">From 5pm<small>security arrives</small></div></div>
-            <div class="tile"><div class="dow">Sun</div><div class="date">13</div><div class="mon">Dec</div><div class="time">All day<small>security on site</small></div></div>
-          </div>
-          <div class="actions">
-            <div class="cal-host" data-cal="driveway"></div>
-            <p class="source">Source: Building Management, Waterpoint, 9 Dec 2026</p>
-          </div>
-        </div>
-      </details>
-
-      <details class="notice tone-neutral" id="lobby">
-        <summary>
-          <div class="sum-text">
-            <div class="sum-top"><span class="badge">Overnight works</span><span class="pill" id="works-status">Starts Mon 14 Dec</span></div>
-            <h2>Lobby tile works, nights of 14 to 16 Dec</h2>
-          </div>
-          <svg class="chev" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </summary>
-        <div class="notice-body">
-          <div class="nb-text">
-            <p class="lede">Tile works in the ground-floor lobby, overnight while it's quiet. The lobby stays open: please take extra care moving through it during these hours.</p>
-            <p class="meta"><strong>Where:</strong> Ground-floor lobby, Tower D</p>
-          </div>
-          <div class="tiles" aria-label="Lobby tile works dates and times">
-            <div class="tile"><div class="dow">Mon</div><div class="date">14</div><div class="mon">Dec</div><div class="time">8pm – 4am<small>overnight</small></div></div>
-            <div class="tile"><div class="dow">Tue</div><div class="date">15</div><div class="mon">Dec</div><div class="time">8pm – 4am<small>overnight</small></div></div>
-            <div class="tile"><div class="dow">Wed</div><div class="date">16</div><div class="mon">Dec</div><div class="time">8pm – 4am<small>overnight</small></div></div>
-          </div>
-          <div class="actions">
-            <div class="cal-host" data-cal="lobby"></div>
-            <p class="source">Source: Thompson Nguyen, Waterpoint, 8 Dec 2026</p>
-          </div>
-        </div>
-      </details>
-
-      <details class="notice tone-teal" id="carpet">
-        <summary>
-          <div class="sum-text">
-            <div class="sum-top"><span class="badge">Daytime works</span><span class="pill">9am – 5pm</span></div>
-            <h2>Carpet steam clean, 16 to 17 Dec</h2>
-          </div>
-          <svg class="chev" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </summary>
-        <div class="notice-body">
-          <div class="nb-text">
-            <p class="lede">The carpets on each floor of 1 Australia Avenue will be steam cleaned between 9am and 5pm.</p>
-            <p class="meta"><strong>Note:</strong> This is separate from the lobby tile works on the night of Wed 16 Dec.</p>
+            <p class="lede">Today, Thu 17 Dec, the carpets on levels 16 to 30 of 1 Australia Avenue will be steam cleaned between 9am and 5pm.</p>
+            <p class="meta"><strong>Where:</strong> Levels 16 to 30, 1 Australia Avenue</p>
           </div>
           <div class="tiles" aria-label="Carpet steam clean dates, times and levels">
-            <div class="tile"><div class="dow">Wed</div><div class="date">16</div><div class="mon">Dec</div><div class="time">Levels 2 to 15<small>9am – 5pm</small></div></div>
             <div class="tile"><div class="dow">Thu</div><div class="date">17</div><div class="mon">Dec</div><div class="time">Levels 16 to 30<small>9am – 5pm</small></div></div>
           </div>
           <div class="actions">
@@ -252,6 +202,11 @@
           </div>
         </div>
       </details>
+
+      <section class="card after-today" id="after-today" aria-labelledby="after-today-heading">
+        <h2 id="after-today-heading">After today</h2>
+        <p>No building works are currently scheduled. New notices from building management will appear here.</p>
+      </section>
 
       <div class="tab-bar" role="tablist" aria-label="More building information">
         <button class="tab-btn" role="tab" id="tab-dates" aria-selected="true" aria-controls="panel-dates" tabindex="0">Dates</button>
@@ -265,18 +220,21 @@
           <ol class="timeline">
             <li data-end="2026-12-01"><div class="t-date"><span class="d">1</span><span class="m">Dec</span></div><div><strong>New cleaning team started</strong><p>Top Cleaning Sydney looks after common areas.</p></div></li>
             <li data-end="2026-12-02"><div class="t-date"><span class="d">1–2</span><span class="m">Dec</span></div><div><strong>Welcome deep clean</strong><p>Bin rooms, chute room and loading dock.</p></div></li>
-            <li data-end="2026-12-13"><div class="t-date"><span class="d">12–13</span><span class="m">Dec</span></div><div><strong>Driveway closure</strong><p>Extra security at the entry driveway. <a href="#driveway">Details</a></p></div></li>
-            <li data-end="2026-12-16"><div class="t-date"><span class="d">14–16</span><span class="m">Dec</span></div><div><strong>Lobby tile works</strong><p>Three nights, 8pm to 4am. <a href="#lobby">Details</a></p></div></li>
+            <li data-end="2026-12-13"><div class="t-date"><span class="d">12–13</span><span class="m">Dec</span></div><div><strong>Driveway closure</strong><p>Extra security at the entry driveway.</p></div></li>
+            <li data-end="2026-12-16"><div class="t-date"><span class="d">14–16</span><span class="m">Dec</span></div><div><strong>Lobby tile works</strong><p>Three nights, 8pm to 4am.</p></div></li>
             <li data-end="2026-12-15"><div class="t-date"><span class="d">15</span><span class="m">Dec</span></div><div><strong>Farhan Ali returns</strong><p>Senior Building Manager, back from leave.</p></div></li>
-            <li data-end="2026-12-17"><div class="t-date"><span class="d">16–17</span><span class="m">Dec</span></div><div><strong>Carpet steam clean</strong><p>Levels 2 to 15 on Wed, 16 to 30 on Thu. <a href="#carpet">Details</a></p></div></li>
+            <li data-end="2026-12-17"><div class="t-date"><span class="d">17</span><span class="m">Dec</span></div><div><strong>Carpet steam clean, today</strong><p>Levels 16 to 30, 9am to 5pm. <a href="#carpet">Details</a></p></div></li>
           </ol>
         </div>
       </section>
 
       <section class="panel" id="panel-done" role="tabpanel" aria-labelledby="tab-done" hidden>
         <div class="card">
-          <h2>Recently done</h2><p class="sub">From the new cleaning team's first report, 1–2 Dec 2026.</p>
+          <h2>Recently done</h2><p class="sub">Completed building works, and the new cleaning team's first report, 1–2 Dec 2026.</p>
           <ul class="done">
+            <li><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p><strong>Carpet steam clean, levels 2 to 15</strong><span>Wed 16 Dec, 9am to 5pm.</span></p></li>
+            <li><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p><strong>Lobby tile works</strong><span>Ground-floor lobby, nights of 14 to 16 Dec, 8pm to 4am.</span></p></li>
+            <li><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p><strong>Driveway closure</strong><span>Extra security at the entry driveway, Sat 12 to Sun 13 Dec.</span></p></li>
             <li><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p><strong>Chute room and garbage room</strong><span>High-pressure cleaned 1–2 Dec.</span></p></li>
             <li><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p><strong>Loading dock</strong><span>High-pressure cleaned in the same visit.</span></p></li>
             <li><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p><strong>Red and yellow bins washed</strong><span>Washed after council collection.</span></p></li>
@@ -326,16 +284,6 @@
         var joinBtn=document.getElementById('join-btn');
         if(JOIN_FORM_URL){ joinBtn.href=JOIN_FORM_URL; joinBtn.hidden=false; }
 
-        // Lobby works status pill
-        var pill=document.getElementById('works-status');
-        try{
-          var now=new Date(new Date().toLocaleString('en-US',{timeZone:'Australia/Sydney'}));
-          var start=new Date(2026,11,14,20,0,0); var end=new Date(2026,11,17,4,0,0);
-          if(now>=start&&now<=end){ pill.textContent='Happening now, 8pm to 4am'; }
-          else if(now>end){ pill.textContent='Works completed 16 Dec'; }
-          else{ var days=Math.ceil((start-now)/86400000); pill.textContent=days<=1?'Starts tomorrow night':'Starts in '+days+' days (Mon 14 Dec)'; }
-        }catch(e){}
-
         // Mark finished dates as past
         try{
           var today=new Date().toLocaleDateString('en-CA',{timeZone:'Australia/Sydney'});
@@ -349,15 +297,9 @@
         // on desktop and in standalone files. Google uses its template URL
         // and Outlook its deeplink, both opening the provider's add-event screen.
         var EV={
-          driveway:{file:'tower-d-driveway-closure.ics',series:'Tower D driveway closure: security on site',loc:'Tower D entry driveway, 1 Australia Avenue, Sydney Olympic Park',
-            desc:'Additional security will be at the entry driveway from 5pm on Sat 12 Dec through Sun 13 Dec for the major event at Sydney Olympic Park. Security will help residents enter and exit the building. Some areas around Sydney Olympic Park will not be accessible: see the road-closure notice for Sat 12 to Mon 14 Dec.',
-            items:[{s:'20261212T060000Z',e:'20261213T130000Z',t:'Tower D driveway closure: security on site'}]},
-          lobby:{file:'tower-d-lobby-tile-works.ics',series:'Tower D lobby tile works (8pm to 4am)',loc:'Tower D lobby, 1 Australia Avenue, Sydney Olympic Park',
-            desc:'Tile works in the Tower D ground-floor lobby, 8:00 pm to 4:00 am. The lobby stays open. Please take care moving through it.',
-            items:[{s:'20261214T090000Z',e:'20261214T170000Z',t:'Tower D lobby tile works (Night 1 of 3)',l:'Mon 14'},{s:'20261215T090000Z',e:'20261215T170000Z',t:'Tower D lobby tile works (Night 2 of 3)',l:'Tue 15'},{s:'20261216T090000Z',e:'20261216T170000Z',t:'Tower D lobby tile works (Night 3 of 3)',l:'Wed 16'}]},
-          carpet:{file:'tower-d-carpet-steam-clean.ics',series:'Tower D carpet steam clean (9am to 5pm)',loc:'1 Australia Avenue, Sydney Olympic Park',
-            desc:'Carpets on each floor of 1 Australia Avenue steam cleaned, 9:00 am to 5:00 pm. Wed 16 Dec: levels 2 to 15. Thu 17 Dec: levels 16 to 30. Separate from the lobby tile works on the night of Wed 16 Dec.',
-            items:[{s:'20261215T220000Z',e:'20261216T060000Z',t:'Tower D carpet steam clean (Levels 2 to 15)',l:'Wed 16'},{s:'20261216T220000Z',e:'20261217T060000Z',t:'Tower D carpet steam clean (Levels 16 to 30)',l:'Thu 17'}]}
+          carpet:{file:'tower-d-carpet-steam-clean.ics',series:'Tower D carpet steam clean, levels 16 to 30 (9am to 5pm)',loc:'Levels 16 to 30, 1 Australia Avenue, Sydney Olympic Park',
+            desc:'Carpets on levels 16 to 30 of 1 Australia Avenue steam cleaned today, Thu 17 Dec, 9:00 am to 5:00 pm.',
+            items:[{s:'20261216T220000Z',e:'20261217T060000Z',t:'Tower D carpet steam clean (Levels 16 to 30)'}]}
         };
         function enc(t){ return encodeURIComponent(t); }
         function iso(s){ return s.replace(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/,'$1-$2-$3T$4:$5:$6Z'); }
@@ -377,9 +319,7 @@
         // If detection is unclear, the hosted link is the fallback. Both forms
         // carry identical event data.
         var ICS_B64={
-          driveway:'QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KUFJPRElEOi0vL1Rvd2VyIEQgUmVzaWRlbnRzLy9kcml2ZXdheS8vRU4NCkNBTFNDQUxFOkdSRUdPUklBTg0KTUVUSE9EOlBVQkxJU0gNCkJFR0lOOlZFVkVOVA0KVUlEOnRvd2VyZC1kcml2ZXdheS0yMDI2LTFAcmVzaWRlbnRzLnRvd2VyZA0KRFRTVEFNUDoyMDI2MTIwOVQwMDAwMDBaDQpEVFNUQVJUOjIwMjYxMjEyVDA2MDAwMFoNCkRURU5EOjIwMjYxMjEzVDEzMDAwMFoNClNVTU1BUlk6VG93ZXIgRCBkcml2ZXdheSBjbG9zdXJlOiBzZWN1cml0eSBvbiBzaXRlDQpMT0NBVElPTjpUb3dlciBEIGVudHJ5IGRyaXZld2F5XCwgMSBBdXN0cmFsaWEgQXZlbnVlXCwgU3lkbmV5IE9seW1waWMgUGFyaw0KREVTQ1JJUFRJT046QWRkaXRpb25hbCBzZWN1cml0eSB3aWxsIGJlIGF0IHRoZSBlbnRyeSBkcml2ZXdheSBmcm9tIDVwbSBvbiBTDQogYXQgMTIgRGVjIHRocm91Z2ggU3VuIDEzIERlYyBmb3IgdGhlIG1ham9yIGV2ZW50IGF0IFN5ZG5leSBPbHltcGljIFBhcmsuIFMNCiBlY3VyaXR5IHdpbGwgaGVscCByZXNpZGVudHMgZW50ZXIgYW5kIGV4aXQgdGhlIGJ1aWxkaW5nLiBTb21lIGFyZWFzIGFyb3VuZA0KICBTeWRuZXkgT2x5bXBpYyBQYXJrIHdpbGwgbm90IGJlIGFjY2Vzc2libGU6IHNlZSB0aGUgcm9hZC1jbG9zdXJlIG5vdGljZSBmDQogb3IgU2F0IDEyIHRvIE1vbiAxNCBEZWMuDQpTVEFUVVM6Q09ORklSTUVEDQpTRVFVRU5DRTowDQpUUkFOU1A6T1BBUVVFDQpFTkQ6VkVWRU5UDQpFTkQ6VkNBTEVOREFSDQo=',
-          lobby:'QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KUFJPRElEOi0vL1Rvd2VyIEQgUmVzaWRlbnRzLy9sb2JieS8vRU4NCkNBTFNDQUxFOkdSRUdPUklBTg0KTUVUSE9EOlBVQkxJU0gNCkJFR0lOOlZFVkVOVA0KVUlEOnRvd2VyZC1sb2JieS0yMDI2LTFAcmVzaWRlbnRzLnRvd2VyZA0KRFRTVEFNUDoyMDI2MTIwOVQwMDAwMDBaDQpEVFNUQVJUOjIwMjYxMjE0VDA5MDAwMFoNCkRURU5EOjIwMjYxMjE0VDE3MDAwMFoNClNVTU1BUlk6VG93ZXIgRCBsb2JieSB0aWxlIHdvcmtzIChOaWdodCAxIG9mIDMpDQpMT0NBVElPTjpUb3dlciBEIGxvYmJ5XCwgMSBBdXN0cmFsaWEgQXZlbnVlXCwgU3lkbmV5IE9seW1waWMgUGFyaw0KREVTQ1JJUFRJT046VGlsZSB3b3JrcyBpbiB0aGUgVG93ZXIgRCBncm91bmQtZmxvb3IgbG9iYnlcLCA4OjAwIHBtIHRvIDQ6MDAgDQogYW0uIFRoZSBsb2JieSBzdGF5cyBvcGVuLiBQbGVhc2UgdGFrZSBjYXJlIG1vdmluZyB0aHJvdWdoIGl0Lg0KU1RBVFVTOkNPTkZJUk1FRA0KU0VRVUVOQ0U6MA0KVFJBTlNQOk9QQVFVRQ0KRU5EOlZFVkVOVA0KQkVHSU46VkVWRU5UDQpVSUQ6dG93ZXJkLWxvYmJ5LTIwMjYtMkByZXNpZGVudHMudG93ZXJkDQpEVFNUQU1QOjIwMjYxMjA5VDAwMDAwMFoNCkRUU1RBUlQ6MjAyNjEyMTVUMDkwMDAwWg0KRFRFTkQ6MjAyNjEyMTVUMTcwMDAwWg0KU1VNTUFSWTpUb3dlciBEIGxvYmJ5IHRpbGUgd29ya3MgKE5pZ2h0IDIgb2YgMykNCkxPQ0FUSU9OOlRvd2VyIEQgbG9iYnlcLCAxIEF1c3RyYWxpYSBBdmVudWVcLCBTeWRuZXkgT2x5bXBpYyBQYXJrDQpERVNDUklQVElPTjpUaWxlIHdvcmtzIGluIHRoZSBUb3dlciBEIGdyb3VuZC1mbG9vciBsb2JieVwsIDg6MDAgcG0gdG8gNDowMCANCiBhbS4gVGhlIGxvYmJ5IHN0YXlzIG9wZW4uIFBsZWFzZSB0YWtlIGNhcmUgbW92aW5nIHRocm91Z2ggaXQuDQpTVEFUVVM6Q09ORklSTUVEDQpTRVFVRU5DRTowDQpUUkFOU1A6T1BBUVVFDQpFTkQ6VkVWRU5UDQpCRUdJTjpWRVZFTlQNClVJRDp0b3dlcmQtbG9iYnktMjAyNi0zQHJlc2lkZW50cy50b3dlcmQNCkRUU1RBTVA6MjAyNjEyMDlUMDAwMDAwWg0KRFRTVEFSVDoyMDI2MTIxNlQwOTAwMDBaDQpEVEVORDoyMDI2MTIxNlQxNzAwMDBaDQpTVU1NQVJZOlRvd2VyIEQgbG9iYnkgdGlsZSB3b3JrcyAoTmlnaHQgMyBvZiAzKQ0KTE9DQVRJT046VG93ZXIgRCBsb2JieVwsIDEgQXVzdHJhbGlhIEF2ZW51ZVwsIFN5ZG5leSBPbHltcGljIFBhcmsNCkRFU0NSSVBUSU9OOlRpbGUgd29ya3MgaW4gdGhlIFRvd2VyIEQgZ3JvdW5kLWZsb29yIGxvYmJ5XCwgODowMCBwbSB0byA0OjAwIA0KIGFtLiBUaGUgbG9iYnkgc3RheXMgb3Blbi4gUGxlYXNlIHRha2UgY2FyZSBtb3ZpbmcgdGhyb3VnaCBpdC4NClNUQVRVUzpDT05GSVJNRUQNClNFUVVFTkNFOjANClRSQU5TUDpPUEFRVUUNCkVORDpWRVZFTlQNCkVORDpWQ0FMRU5EQVINCg==',
-          carpet:'QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KUFJPRElEOi0vL1Rvd2VyIEQgUmVzaWRlbnRzLy9jYXJwZXQvL0VODQpDQUxTQ0FMRTpHUkVHT1JJQU4NCk1FVEhPRDpQVUJMSVNIDQpCRUdJTjpWRVZFTlQNClVJRDp0b3dlcmQtY2FycGV0LTIwMjYtMUByZXNpZGVudHMudG93ZXJkDQpEVFNUQU1QOjIwMjYxMjA5VDAwMDAwMFoNCkRUU1RBUlQ6MjAyNjEyMTVUMjIwMDAwWg0KRFRFTkQ6MjAyNjEyMTZUMDYwMDAwWg0KU1VNTUFSWTpUb3dlciBEIGNhcnBldCBzdGVhbSBjbGVhbiAoTGV2ZWxzIDIgdG8gMTUpDQpMT0NBVElPTjoxIEF1c3RyYWxpYSBBdmVudWVcLCBTeWRuZXkgT2x5bXBpYyBQYXJrDQpERVNDUklQVElPTjpDYXJwZXRzIG9uIGVhY2ggZmxvb3Igb2YgMSBBdXN0cmFsaWEgQXZlbnVlIHN0ZWFtIGNsZWFuZWRcLCA5OjANCiAwIGFtIHRvIDU6MDAgcG0uIFdlZCAxNiBEZWM6IGxldmVscyAyIHRvIDE1LiBUaHUgMTcgRGVjOiBsZXZlbHMgMTYgdG8gMzAuIA0KIFNlcGFyYXRlIGZyb20gdGhlIGxvYmJ5IHRpbGUgd29ya3Mgb24gdGhlIG5pZ2h0IG9mIFdlZCAxNiBEZWMuDQpTVEFUVVM6Q09ORklSTUVEDQpTRVFVRU5DRTowDQpUUkFOU1A6T1BBUVVFDQpFTkQ6VkVWRU5UDQpCRUdJTjpWRVZFTlQNClVJRDp0b3dlcmQtY2FycGV0LTIwMjYtMkByZXNpZGVudHMudG93ZXJkDQpEVFNUQU1QOjIwMjYxMjA5VDAwMDAwMFoNCkRUU1RBUlQ6MjAyNjEyMTZUMjIwMDAwWg0KRFRFTkQ6MjAyNjEyMTdUMDYwMDAwWg0KU1VNTUFSWTpUb3dlciBEIGNhcnBldCBzdGVhbSBjbGVhbiAoTGV2ZWxzIDE2IHRvIDMwKQ0KTE9DQVRJT046MSBBdXN0cmFsaWEgQXZlbnVlXCwgU3lkbmV5IE9seW1waWMgUGFyaw0KREVTQ1JJUFRJT046Q2FycGV0cyBvbiBlYWNoIGZsb29yIG9mIDEgQXVzdHJhbGlhIEF2ZW51ZSBzdGVhbSBjbGVhbmVkXCwgOTowDQogMCBhbSB0byA1OjAwIHBtLiBXZWQgMTYgRGVjOiBsZXZlbHMgMiB0byAxNS4gVGh1IDE3IERlYzogbGV2ZWxzIDE2IHRvIDMwLiANCiBTZXBhcmF0ZSBmcm9tIHRoZSBsb2JieSB0aWxlIHdvcmtzIG9uIHRoZSBuaWdodCBvZiBXZWQgMTYgRGVjLg0KU1RBVFVTOkNPTkZJUk1FRA0KU0VRVUVOQ0U6MA0KVFJBTlNQOk9QQVFVRQ0KRU5EOlZFVkVOVA0KRU5EOlZDQUxFTkRBUg0K'
+          carpet:'QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KUFJPRElEOi0vL1Rvd2VyIEQgUmVzaWRlbnRzLy9jYXJwZXQvL0VODQpDQUxTQ0FMRTpHUkVHT1JJQU4NCk1FVEhPRDpQVUJMSVNIDQpCRUdJTjpWRVZFTlQNClVJRDp0b3dlcmQtY2FycGV0LTIwMjYtMkByZXNpZGVudHMudG93ZXJkDQpEVFNUQU1QOjIwMjYxMjE3VDAwMDAwMFoNCkRUU1RBUlQ6MjAyNjEyMTZUMjIwMDAwWg0KRFRFTkQ6MjAyNjEyMTdUMDYwMDAwWg0KU1VNTUFSWTpUb3dlciBEIGNhcnBldCBzdGVhbSBjbGVhbiAoTGV2ZWxzIDE2IHRvIDMwKQ0KTE9DQVRJT046TGV2ZWxzIDE2IHRvIDMwXCwgMSBBdXN0cmFsaWEgQXZlbnVlXCwgU3lkbmV5IE9seW1waWMgUGFyaw0KREVTQ1JJUFRJT046Q2FycGV0cyBvbiBsZXZlbHMgMTYgdG8gMzAgb2YgMSBBdXN0cmFsaWEgQXZlbnVlIHN0ZWFtDQogY2xlYW5lZCB0b2RheVwsIFRodSAxNyBEZWNcLCA5OjAwIGFtIHRvIDU6MDAgcG0uDQpTVEFUVVM6Q09ORklSTUVEDQpTRVFVRU5DRTowDQpUUkFOU1A6T1BBUVVFDQpFTkQ6VkVWRU5UDQpFTkQ6VkNBTEVOREFSDQo='
         };
         function icsHref(key){
           try{
