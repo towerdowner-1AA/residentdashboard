@@ -106,7 +106,7 @@
       .cal-days a{ display:inline-flex; align-items:center; min-height:1.55rem; padding:0 8px; border:1px solid var(--teal); border-radius:999px; font-size:.74rem; font-weight:700; text-decoration:none; }
 
       /* Tabs */
-      .tab-bar{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; margin-top:20px; background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:4px; scroll-margin-top:12px; }
+      .tab-bar{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; margin-top:20px; background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:4px; scroll-margin-top:12px; }
       .tab-btn{ appearance:none; border:none; background:transparent; color:var(--muted); font:inherit; font-weight:700; font-size:.9rem; padding:0 4px; border-radius:999px; cursor:pointer; white-space:nowrap; min-width:0; }
       @media(max-width:400px){ .tab-btn{ font-size:.82rem; padding:0 2px; } }
       @media(max-width:340px){ .tab-btn{ font-size:.76rem; } }
@@ -157,7 +157,14 @@
       .safety-banner strong{ color:var(--amber); }
       .read-more{ display:inline-flex; align-items:center; min-height:var(--tap); font-weight:700; font-size:.9rem; white-space:nowrap; }
       /* Coming up, led with at the top */
-      .coming-up{ margin-top:12px; scroll-margin-top:12px; }
+      .coming-up{ margin-top:12px; scroll-margin-top:12px; padding:12px 16px; }
+      .coming-up h2{ margin-bottom:2px; }
+      .coming-list{ list-style:none; margin:0; padding:0; }
+      .coming-list li{ display:flex; flex-wrap:wrap; gap:4px 12px; align-items:baseline; padding:8px 0; border-bottom:1px solid var(--line); }
+      .coming-list li:last-child{ border-bottom:none; padding-bottom:0; }
+      .coming-when{ flex:none; min-width:7.5rem; text-align:center; font-size:.82rem; font-weight:700; color:var(--teal); background:var(--teal-soft); border-radius:8px; padding:3px 10px; }
+      .coming-list p{ flex:1 1 220px; min-width:0; margin:0; font-size:.93rem; }
+      .coming-list a{ font-weight:700; overflow-wrap:anywhere; }
       .coming-grid{ display:grid; gap:12px; grid-template-columns:minmax(0,1fr); }
       @media(min-width:760px){ .coming-grid{ grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); gap:12px 20px; align-items:start; } }
       .coming-up .lede a{ font-weight:700; overflow-wrap:anywhere; }
@@ -198,7 +205,7 @@
 
       <div class="statusbar">
         <div class="status-meta">
-          <div class="updated"><span class="dot" aria-hidden="true"></span><span>Updated Fri 18 Dec 2026</span></div>
+          <div class="updated"><span class="dot" aria-hidden="true"></span><span>Updated Sat 19 Dec 2026</span></div>
           <p class="published-note">Published by the Owners Corporation</p>
         </div>
         <a class="contact-btn" href="mailto:australiatowersbm@waterpoint.com.au">
@@ -212,60 +219,37 @@
         <a class="read-more" href="#safety">Read more</a>
       </section>
 
-      <nav class="chips" aria-label="Jump to a notice">
-        <a class="chip" href="#coming-up"><b>Coming up</b><span>Premium Strata closed 21 Dec – 13 Jan</span></a>
-        <a class="chip" href="#safety"><b>Stay safe</b><span>Checking contractors &amp; visitors</span></a>
-      </nav>
+      
 
       <section class="card coming-up" id="coming-up" aria-labelledby="coming-up-heading">
         <h2 id="coming-up-heading">Coming up</h2>
-        <p class="sub">Holiday period and building works.</p>
-        <div class="coming-grid">
-          <div>
-            <p class="lede"><strong>Premium Strata office closure.</strong> Premium Strata's office is closed from <strong>Mon 21 Dec 2026 to Wed 13 Jan 2027</strong>, reopening <strong>Thu 14 Jan 2027</strong>.</p>
-            <p class="meta">For building matters during this time, please email building management at <a href="mailto:australiatowersbm@waterpoint.com.au">australiatowersbm@waterpoint.com.au</a>.</p>
-          </div>
-          <div class="tiles coming-tiles" aria-hidden="true">
-            <div class="tile"><div class="dow">Mon</div><div class="date">21</div><div class="mon">Dec 2026</div><div class="time">Office closes</div></div>
-            <div class="tile"><div class="dow">Thu</div><div class="date">14</div><div class="mon">Jan 2027</div><div class="time">Office reopens</div></div>
-          </div>
-        </div>
-        <div class="works-note">
-          <p><strong>Building works:</strong> no building works are currently scheduled. General notices from building management will appear here, without contractor arrival times or access details.</p>
-        </div>
+        <ul class="coming-list">
+          <li><span class="coming-when">21 Dec – 13 Jan</span><p><strong>Premium Strata office closed.</strong> Reopens Thu 14 Jan. For building matters, email <a href="mailto:australiatowersbm@waterpoint.com.au">building management</a>.</p></li>
+          <li><span class="coming-when">Building works</span><p>None currently scheduled. Notices will appear here, without contractor arrival times or access details.</p></li>
+        </ul>
       </section>
 
       <div class="tab-bar" id="tab-bar" role="tablist" aria-label="More building information">
         <button class="tab-btn" role="tab" id="tab-updates" aria-selected="true" aria-controls="panel-updates" tabindex="0">Updates</button>
-        <button class="tab-btn" role="tab" id="tab-coming" aria-selected="false" aria-controls="panel-coming" tabindex="-1">Coming up</button>
         <button class="tab-btn" role="tab" id="tab-done" aria-selected="false" aria-controls="panel-done" tabindex="-1">Done</button>
         <button class="tab-btn" role="tab" id="tab-contacts" aria-selected="false" aria-controls="panel-contacts" tabindex="-1">Contacts</button>
       </div>
 
       <section class="panel" id="panel-updates" role="tabpanel" aria-labelledby="tab-updates">
         <div class="card">
-          <h2>December 2026 dates</h2><p class="sub">Building updates and key dates this month. Completed items are greyed out.</p>
+          <h2>Key dates</h2><p class="sub">Building updates and key dates. Finished items are greyed out.</p>
           <ol class="timeline">
-            <li data-end="2026-12-01"><div class="t-date"><span class="d">1</span><span class="m">Dec</span></div><div><strong>New cleaning team started</strong><p>Top Cleaning Sydney looks after common areas.</p></div></li>
+            <li data-end="2026-12-01"><div class="t-date"><span class="d">1</span><span class="m">Dec</span></div><div><strong>New cleaning team started</strong><p>Common areas are looked after by the cleaning team.</p></div></li>
             <li data-end="2026-12-02"><div class="t-date"><span class="d">1–2</span><span class="m">Dec</span></div><div><strong>Welcome deep clean</strong><p>Common areas.</p></div></li>
-            <li data-end="2026-12-13"><div class="t-date"><span class="d">12–13</span><span class="m">Dec</span></div><div><strong>Driveway closure</strong><p>Completed.</p></div></li>
-            <li data-end="2026-12-16"><div class="t-date"><span class="d">14–16</span><span class="m">Dec</span></div><div><strong>Lobby tile works</strong><p>Completed.</p></div></li>
-            <li data-end="2026-12-17"><div class="t-date"><span class="d">16–17</span><span class="m">Dec</span></div><div><strong>Carpet steam clean</strong><p>Completed.</p></div></li>
-            <li data-end="2027-01-13"><div class="t-date"><span class="d">21</span><span class="m">Dec</span></div><div><strong>Premium Strata office closure</strong><p>Closed Mon 21 Dec 2026 to Wed 13 Jan 2027, reopening Thu 14 Jan 2027.</p></div></li>
+            <li data-end="2026-12-13"><div class="t-date"><span class="d">12–13</span><span class="m">Dec</span></div><div><strong>Driveway closure</strong></div></li>
+            <li data-end="2026-12-16"><div class="t-date"><span class="d">14–16</span><span class="m">Dec</span></div><div><strong>Lobby tile works</strong></div></li>
+            <li data-end="2026-12-17"><div class="t-date"><span class="d">16–17</span><span class="m">Dec</span></div><div><strong>Carpet steam clean</strong></div></li>
+            <li data-end="2027-01-13"><div class="t-date"><span class="d">21</span><span class="m">Dec</span></div><div><strong>Premium Strata office closed</strong><p>Reopens Thu 14 Jan 2027.</p></div></li>
           </ol>
         </div>
       </section>
 
-      <section class="panel" id="panel-coming" role="tabpanel" aria-labelledby="tab-coming" hidden>
-        <div class="card">
-          <h2>Coming up</h2><p class="sub">Upcoming dates and works.</p>
-          <ol class="timeline">
-            <li data-end="2027-01-13"><div class="t-date"><span class="d">21</span><span class="m">Dec</span></div><div><strong>Premium Strata office closes</strong><p>Closed Mon 21 Dec 2026 to Wed 13 Jan 2027. For building matters during this time, email building management at australiatowersbm@waterpoint.com.au.</p></div></li>
-            <li data-end="2027-01-14"><div class="t-date"><span class="d">14</span><span class="m">Jan</span></div><div><strong>Premium Strata office reopens</strong><p>Thu 14 Jan 2027.</p></div></li>
-          </ol>
-          <div class="note-box"><p><strong>Building works</strong>No building works are currently scheduled. General notices from building management will appear here, without contractor arrival times or access details.</p></div>
-        </div>
-      </section>
+      
 
       <section class="panel" id="panel-done" role="tabpanel" aria-labelledby="tab-done" hidden>
         <div class="card">
@@ -285,16 +269,18 @@
             <h2>Your building team</h2><p class="sub">The companies that look after Tower D.</p>
             <div class="org-list">
               <div class="org"><div class="org-label">Strata company</div><div class="org-name">Premium Strata</div><p class="org-detail"><a href="mailto:info@premiumstrata.com.au">info@premiumstrata.com.au</a></p></div>
-              <div class="org"><div class="org-label">Building management company</div><div class="org-name">Waterpoint</div><p class="org-detail"><a href="mailto:australiatowersbm@waterpoint.com.au">australiatowersbm@waterpoint.com.au</a></p></div>
-              <div class="org"><div class="org-label">Cleaning company</div><div class="org-name">Top Cleaning Sydney</div><p class="org-detail">Looks after common areas</p></div>
+              <div class="org" id="bm-contact"><div class="org-label">Building management company</div><div class="org-name">Waterpoint</div><p class="org-detail" data-has-phone hidden>Phone: <a class="bm-phone-link" href="#"></a></p><p class="org-detail"><a href="mailto:australiatowersbm@waterpoint.com.au">australiatowersbm@waterpoint.com.au</a></p></div>
+              <div class="org"><div class="org-label">Cleaning company</div><div class="org-name">Cleaning team</div><p class="org-detail">Looks after common areas</p></div>
             </div>
             <div class="note-box committee-note"><p><strong>Questions or suggestions for the committee?</strong>Email <a href="mailto:towerdowner@gmail.com">towerdowner@gmail.com</a>.</p></div>
-            <p class="meta">For urgent building matters, email building management at the address above. If there is immediate danger, call 000.</p>
+            <div class="note-box" data-has-phone hidden><p><strong>Urgent building issue?</strong>For a lift fault, water leak or fire alarm, email building management at australiatowersbm@waterpoint.com.au. If there is immediate danger, call 000.</p></div>
+            <p class="meta" data-no-phone>For urgent building matters, email building management at the address above. If there is immediate danger, call 000.</p>
           </div>
           <div class="card">
-            <h2>Owners' community</h2><p class="sub">Tower D Owner WhatsApp Community</p>
+            <h2>Owners' community</h2><p class="sub">Tower D Owner WhatsApp Community (owners only)</p>
             <p class="body-text">Building updates like these are also shared in the WhatsApp community.</p>
-            <p class="body-text">Owner and want to join? Complete the owners' invite form. Each request is checked against your unit before an invitation is sent.</p>
+            <p class="body-text">Tenants: for building matters, please use the <a href="#bm-contact">building management contact details</a> on this page, or ask your landlord or agent to pass them on.</p>
+            <p class="body-text">Owner and want to join? Complete the owners' invite form. Each request is checked before an invitation is sent.</p>
             <div class="join">
               <div class="join-main">
                 <a class="btn btn-primary" id="join-btn" href="https://forms.gle/zVsB8FehUUnBa2ESA" target="_blank" rel="noopener">Request to join</a>
@@ -328,7 +314,8 @@
           <li>Check with building management using the contact details on this page — not a phone number the visitor gives you.</li>
           <li>If a person will not leave, or you feel unsafe, contact building management; call 000 if there is immediate danger.</li>
         </ul>
-        <p class="verify">To check, use the “Email building management” button at the top of this page, or see <a href="#tab-bar" data-open-tab="tab-contacts">Contacts</a>.</p>
+        <p class="verify" data-has-phone hidden>To check, call building management on <a class="bm-phone-link" href="#"></a> or use the “Email building management” button at the top of this page. Details are also under <a href="#tab-bar" data-open-tab="tab-contacts">Contacts</a>.</p>
+        <p class="verify" data-no-phone>To check, use the “Email building management” button at the top of this page, or see <a href="#tab-bar" data-open-tab="tab-contacts">Contacts</a>.</p>
       </section>
 
       <footer>
@@ -342,6 +329,14 @@
       (function(){
         // Paste the link to the owners' invite form here to show the "Request to join" button.
         var JOIN_FORM_URL='https://forms.gle/zVsB8FehUUnBa2ESA';
+        // Building management phone. Fill both to show phone numbers; leave BM_PHONE empty to hide them.
+        // Example: BM_PHONE='+61212345678'; BM_PHONE_TEXT='02 1234 5678';
+        var BM_PHONE=''; var BM_PHONE_TEXT='';
+        if(BM_PHONE){
+          document.querySelectorAll('.bm-phone-link').forEach(function(a){ a.href='tel:'+BM_PHONE; a.textContent=BM_PHONE_TEXT||BM_PHONE; });
+          document.querySelectorAll('[data-has-phone]').forEach(function(el){ el.hidden=false; });
+          document.querySelectorAll('[data-no-phone]').forEach(function(el){ el.hidden=true; });
+        }
         var joinBtn=document.getElementById('join-btn');
         if(JOIN_FORM_URL){ joinBtn.href=JOIN_FORM_URL; joinBtn.hidden=false; }
 
