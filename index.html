@@ -34,8 +34,8 @@
       /* Hero: slim banner */
       .hero{ position:relative; margin:0 -14px; border-radius:0 0 18px 18px; overflow:hidden; }
       @media(min-width:700px){ .hero{ margin:0 -18px; } }
-      .hero img{ width:100%; height:120px; object-fit:cover; object-position:center 38%; }
-      @media(min-width:760px){ .hero img{ height:170px; } }
+      .hero img{ width:100%; height:104px; object-fit:cover; object-position:center 38%; }
+      @media(min-width:760px){ .hero img{ height:148px; } }
       .hero::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,22,18,.05) 10%, rgba(10,22,18,.85) 100%); }
       .hero-text{ position:absolute; left:0; right:0; bottom:0; z-index:1; padding:12px 16px; color:#fff; }
       .hero-text h1{ font-size:clamp(1.45rem,4.5vw,2.1rem); line-height:1.1; margin:0 0 4px; }
@@ -106,8 +106,10 @@
       .cal-days a{ display:inline-flex; align-items:center; min-height:1.55rem; padding:0 8px; border:1px solid var(--teal); border-radius:999px; font-size:.74rem; font-weight:700; text-decoration:none; }
 
       /* Tabs */
-      .tab-bar{ display:grid; grid-template-columns:repeat(3,1fr); gap:4px; margin-top:20px; background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:4px; }
-      .tab-btn{ appearance:none; border:none; background:transparent; color:var(--muted); font:inherit; font-weight:700; font-size:.92rem; padding:0 6px; border-radius:999px; cursor:pointer; }
+      .tab-bar{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; margin-top:20px; background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:4px; scroll-margin-top:12px; }
+      .tab-btn{ appearance:none; border:none; background:transparent; color:var(--muted); font:inherit; font-weight:700; font-size:.9rem; padding:0 4px; border-radius:999px; cursor:pointer; white-space:nowrap; min-width:0; }
+      @media(max-width:400px){ .tab-btn{ font-size:.82rem; padding:0 2px; } }
+      @media(max-width:340px){ .tab-btn{ font-size:.76rem; } }
       .tab-btn[aria-selected="true"]{ background:var(--teal); color:var(--teal-ink); }
       .panel{ margin-top:12px; }
       @media (prefers-reduced-motion: no-preference){ .panel:not([hidden]){ animation:fade .18s ease; } @keyframes fade{ from{opacity:.4} to{opacity:1} } }
@@ -120,7 +122,7 @@
       .timeline li{ display:flex; gap:12px; padding:10px 0; border-bottom:1px solid var(--line); }
       .t-date{ flex:none; width:54px; text-align:center; background:var(--surface-2); border-radius:10px; padding:6px 3px; height:fit-content; }
       .t-date .d{ font-family:"DM Serif Display", Georgia, serif; font-size:1.15rem; line-height:1.1; display:block; } .t-date .m{ font-size:.74rem; font-weight:700; color:var(--muted); }
-      .timeline p{ margin:0; font-size:.88rem; color:var(--muted); } .timeline strong{ font-size:.95rem; }
+      .timeline p{ margin:0; font-size:.88rem; color:var(--muted); overflow-wrap:anywhere; } .timeline strong{ font-size:.95rem; }
       .timeline li.past strong{ color:var(--muted); font-weight:500; }
       .timeline a{ font-size:.84rem; font-weight:700; }
 
@@ -149,12 +151,37 @@
       .join-qr{ margin:0; flex:none; text-align:center; } .join-qr img{ width:96px; height:96px; background:#fff; padding:5px; border-radius:10px; border:1px solid var(--line); }
       .join-qr figcaption{ margin-top:4px; font-size:.76rem; color:var(--muted); }
       @media(max-width:559px){ .join-qr{ display:none; } }
-      .after-today{ margin-top:12px; scroll-margin-top:12px; } .after-today p{ margin:0; font-size:.95rem; }
+      /* Short safety banner at the top; full guidance lives lower under Stay safe */
+      .safety-banner{ display:flex; flex-wrap:wrap; gap:2px 12px; align-items:center; margin-top:12px; background:var(--amber-bg); border:1.5px solid var(--amber-line); border-radius:var(--radius); padding:8px 14px; box-shadow:var(--shadow); }
+      .safety-banner p{ flex:1 1 240px; min-width:0; margin:0; font-size:.92rem; }
+      .safety-banner strong{ color:var(--amber); }
+      .read-more{ display:inline-flex; align-items:center; min-height:var(--tap); font-weight:700; font-size:.9rem; white-space:nowrap; }
+      /* Coming up, led with at the top */
+      .coming-up{ margin-top:12px; scroll-margin-top:12px; }
+      .coming-grid{ display:grid; gap:12px; grid-template-columns:minmax(0,1fr); }
+      @media(min-width:760px){ .coming-grid{ grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); gap:12px 20px; align-items:start; } }
+      .coming-up .lede a{ font-weight:700; overflow-wrap:anywhere; }
+      .coming-tiles{ --accent:var(--teal); --accent-line:var(--line); }
+      .works-note{ margin-top:12px; padding-top:12px; border-top:1px solid var(--line); }
+      .works-note p{ margin:0; font-size:.93rem; max-width:68ch; }
+      /* Good neighbour reminders */
+      .neighbour{ margin-top:12px; scroll-margin-top:12px; }
+      .neighbour ul{ list-style:none; margin:0; padding:0; display:grid; gap:0; }
+      @media(min-width:760px){ .neighbour ul{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 20px; } }
+      .neighbour li{ display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-bottom:1px solid var(--line); font-size:.93rem; }
+      .neighbour li:last-child{ border-bottom:none; }
+      @media(min-width:760px){ .neighbour li{ border-bottom:none; } }
+      .neighbour .dot-icon{ flex:none; width:26px; height:26px; border-radius:50%; background:var(--teal-soft); color:var(--teal); display:flex; align-items:center; justify-content:center; }
+      .neighbour .dot-icon svg{ width:14px; height:14px; }
+      .neighbour p{ margin:0; } .neighbour p span{ display:block; color:var(--muted); font-size:.88rem; }
+      /* Full safety guidance, lower on the page */
       .safety{ margin-top:12px; background:var(--amber-bg); border:1.5px solid var(--amber-line); border-radius:var(--radius); padding:16px; box-shadow:var(--shadow); scroll-margin-top:12px; }
       .safety h2{ font-size:1.3rem; margin-bottom:6px; }
       .safety p{ margin:0 0 10px; font-size:.93rem; max-width:68ch; }
       .safety ul{ margin:0; padding-left:20px; display:grid; gap:6px; font-size:.93rem; max-width:68ch; }
-      .safety .verify{ margin-top:12px; }
+      .safety .verify{ margin:12px 0 0; }
+      .safety .verify a{ display:inline-flex; align-items:center; min-height:var(--tap); font-weight:700; }
+      .committee-note a{ font-weight:700; overflow-wrap:anywhere; }
       footer{ margin-top:20px; color:var(--muted); font-size:.82rem; text-align:center; } footer p{ margin-bottom:4px; }
       footer a{ display:inline-flex; align-items:center; min-height:var(--tap); font-weight:700; }
     </style>
@@ -180,51 +207,69 @@
         </a>
       </div>
 
-      <section class="safety" id="safety" aria-labelledby="safety-heading">
-        <h2 id="safety-heading">For your safety: checking contractors and visitors</h2>
-        <p>This page shares general building updates only. To protect residents, we do not publish contractor arrival times, access arrangements, security arrangements, or staff movements — and a notice here is never proof that someone is authorised to enter your home or the building.</p>
-        <ul>
-          <li>Genuine contractors will not ask you for payment, or ask you to let them in, based on a notice on this page.</li>
-          <li>If someone claims to be repair or maintenance staff, do not let them in. Ask to see photo ID and company details first.</li>
-          <li>Check with building management using the contact details on this page — not a phone number the visitor gives you.</li>
-          <li>If a person will not leave, or you feel unsafe, contact building management; call 000 if there is immediate danger.</li>
-        </ul>
-        <p class="verify"><a class="btn btn-secondary" href="mailto:australiatowersbm@waterpoint.com.au">Email building management to check</a></p>
+      <section class="safety-banner" aria-label="Safety reminder">
+        <p><strong>Stay safe:</strong> A notice here never proves someone is authorised to enter. Check with building management first.</p>
+        <a class="read-more" href="#safety">Read more</a>
       </section>
 
       <nav class="chips" aria-label="Jump to a notice">
-        <a class="chip" href="#after-today"><b>Building works</b><span>None currently scheduled</span></a>
+        <a class="chip" href="#coming-up"><b>Coming up</b><span>Premium Strata closed 21 Dec – 13 Jan</span></a>
         <a class="chip" href="#safety"><b>Stay safe</b><span>Checking contractors &amp; visitors</span></a>
       </nav>
 
-
-      <section class="card after-today" id="after-today" aria-labelledby="after-today-heading">
-        <h2 id="after-today-heading">Current building works</h2>
-        <p>No building works are currently scheduled. General notices from building management will appear here, without contractor arrival times or access details.</p>
+      <section class="card coming-up" id="coming-up" aria-labelledby="coming-up-heading">
+        <h2 id="coming-up-heading">Coming up</h2>
+        <p class="sub">Holiday period and building works.</p>
+        <div class="coming-grid">
+          <div>
+            <p class="lede"><strong>Premium Strata office closure.</strong> Premium Strata's office is closed from <strong>Mon 21 Dec 2026 to Wed 13 Jan 2027</strong>, reopening <strong>Thu 14 Jan 2027</strong>.</p>
+            <p class="meta">For building matters during this time, please email building management at <a href="mailto:australiatowersbm@waterpoint.com.au">australiatowersbm@waterpoint.com.au</a>.</p>
+          </div>
+          <div class="tiles coming-tiles" aria-hidden="true">
+            <div class="tile"><div class="dow">Mon</div><div class="date">21</div><div class="mon">Dec 2026</div><div class="time">Office closes</div></div>
+            <div class="tile"><div class="dow">Thu</div><div class="date">14</div><div class="mon">Jan 2027</div><div class="time">Office reopens</div></div>
+          </div>
+        </div>
+        <div class="works-note">
+          <p><strong>Building works:</strong> no building works are currently scheduled. General notices from building management will appear here, without contractor arrival times or access details.</p>
+        </div>
       </section>
 
-      <div class="tab-bar" role="tablist" aria-label="More building information">
-        <button class="tab-btn" role="tab" id="tab-dates" aria-selected="true" aria-controls="panel-dates" tabindex="0">Dates</button>
+      <div class="tab-bar" id="tab-bar" role="tablist" aria-label="More building information">
+        <button class="tab-btn" role="tab" id="tab-updates" aria-selected="true" aria-controls="panel-updates" tabindex="0">Updates</button>
+        <button class="tab-btn" role="tab" id="tab-coming" aria-selected="false" aria-controls="panel-coming" tabindex="-1">Coming up</button>
         <button class="tab-btn" role="tab" id="tab-done" aria-selected="false" aria-controls="panel-done" tabindex="-1">Done</button>
         <button class="tab-btn" role="tab" id="tab-contacts" aria-selected="false" aria-controls="panel-contacts" tabindex="-1">Contacts</button>
       </div>
 
-      <section class="panel" id="panel-dates" role="tabpanel" aria-labelledby="tab-dates">
+      <section class="panel" id="panel-updates" role="tabpanel" aria-labelledby="tab-updates">
         <div class="card">
-          <h2>December dates</h2><p class="sub">Key dates for residents this month.</p>
+          <h2>December 2026 dates</h2><p class="sub">Building updates and key dates this month. Completed items are greyed out.</p>
           <ol class="timeline">
             <li data-end="2026-12-01"><div class="t-date"><span class="d">1</span><span class="m">Dec</span></div><div><strong>New cleaning team started</strong><p>Top Cleaning Sydney looks after common areas.</p></div></li>
             <li data-end="2026-12-02"><div class="t-date"><span class="d">1–2</span><span class="m">Dec</span></div><div><strong>Welcome deep clean</strong><p>Common areas.</p></div></li>
             <li data-end="2026-12-13"><div class="t-date"><span class="d">12–13</span><span class="m">Dec</span></div><div><strong>Driveway closure</strong><p>Completed.</p></div></li>
             <li data-end="2026-12-16"><div class="t-date"><span class="d">14–16</span><span class="m">Dec</span></div><div><strong>Lobby tile works</strong><p>Completed.</p></div></li>
             <li data-end="2026-12-17"><div class="t-date"><span class="d">16–17</span><span class="m">Dec</span></div><div><strong>Carpet steam clean</strong><p>Completed.</p></div></li>
+            <li data-end="2027-01-13"><div class="t-date"><span class="d">21</span><span class="m">Dec</span></div><div><strong>Premium Strata office closure</strong><p>Closed Mon 21 Dec 2026 to Wed 13 Jan 2027, reopening Thu 14 Jan 2027.</p></div></li>
           </ol>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-coming" role="tabpanel" aria-labelledby="tab-coming" hidden>
+        <div class="card">
+          <h2>Coming up</h2><p class="sub">Upcoming dates and works.</p>
+          <ol class="timeline">
+            <li data-end="2027-01-13"><div class="t-date"><span class="d">21</span><span class="m">Dec</span></div><div><strong>Premium Strata office closes</strong><p>Closed Mon 21 Dec 2026 to Wed 13 Jan 2027. For building matters during this time, email building management at australiatowersbm@waterpoint.com.au.</p></div></li>
+            <li data-end="2027-01-14"><div class="t-date"><span class="d">14</span><span class="m">Jan</span></div><div><strong>Premium Strata office reopens</strong><p>Thu 14 Jan 2027.</p></div></li>
+          </ol>
+          <div class="note-box"><p><strong>Building works</strong>No building works are currently scheduled. General notices from building management will appear here, without contractor arrival times or access details.</p></div>
         </div>
       </section>
 
       <section class="panel" id="panel-done" role="tabpanel" aria-labelledby="tab-done" hidden>
         <div class="card">
-          <h2>Recently done</h2><p class="sub">Completed building works.</p>
+          <h2>Recently completed</h2><p class="sub">Completed building works in December 2026.</p>
           <ul class="done">
             <li><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p><strong>Carpet steam clean</strong><span>Completed Wed 16 and Thu 17 Dec.</span></p></li>
             <li><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p><strong>Lobby tile works</strong><span>Completed 14 to 16 Dec.</span></p></li>
@@ -243,6 +288,8 @@
               <div class="org"><div class="org-label">Building management company</div><div class="org-name">Waterpoint</div><p class="org-detail"><a href="mailto:australiatowersbm@waterpoint.com.au">australiatowersbm@waterpoint.com.au</a></p></div>
               <div class="org"><div class="org-label">Cleaning company</div><div class="org-name">Top Cleaning Sydney</div><p class="org-detail">Looks after common areas</p></div>
             </div>
+            <div class="note-box committee-note"><p><strong>Questions or suggestions for the committee?</strong>Email <a href="mailto:towerdowner@gmail.com">towerdowner@gmail.com</a>.</p></div>
+            <p class="meta">For urgent building matters, email building management at the address above. If there is immediate danger, call 000.</p>
           </div>
           <div class="card">
             <h2>Owners' community</h2><p class="sub">Tower D Owner WhatsApp Community</p>
@@ -262,9 +309,32 @@
         </div>
       </section>
 
+      <section class="card neighbour" id="good-neighbour" aria-labelledby="neighbour-heading">
+        <h2 id="neighbour-heading">Good neighbour reminders</h2>
+        <p class="sub">Small things that help keep Tower D pleasant for everyone. Thank you.</p>
+        <ul>
+          <li><span class="dot-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p><strong>Food waste and the large bins</strong><span>Food waste doesn't go in the large bins. Thanks for helping keep bin areas clean.</span></p></li>
+          <li><span class="dot-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p><strong>Cigarette butts</strong><span>Please take cigarette butts to a bin rather than leaving them in common areas.</span></p></li>
+          <li><span class="dot-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p><strong>Packages on event weekends</strong><span>On busy event weekends, please collect packages promptly where you can, so the lobby stays clear and parcels stay safe.</span></p></li>
+        </ul>
+      </section>
+
+      <section class="safety" id="safety" aria-labelledby="safety-heading">
+        <h2 id="safety-heading">Stay safe: checking contractors and visitors</h2>
+        <p>This page shares general building updates only. To protect residents, we do not publish contractor arrival times, access arrangements, security arrangements, or staff movements — and a notice here is never proof that someone is authorised to enter your home or the building.</p>
+        <ul>
+          <li>Genuine contractors will not ask you for payment, or ask you to let them in, based on a notice on this page.</li>
+          <li>If someone claims to be repair or maintenance staff, do not let them in. Ask to see photo ID and company details first.</li>
+          <li>Check with building management using the contact details on this page — not a phone number the visitor gives you.</li>
+          <li>If a person will not leave, or you feel unsafe, contact building management; call 000 if there is immediate danger.</li>
+        </ul>
+        <p class="verify">To check, use the “Email building management” button at the top of this page, or see <a href="#tab-bar" data-open-tab="tab-contacts">Contacts</a>.</p>
+      </section>
+
       <footer>
         <p>Tower D · Owners Corporation SP 91684 · 1 Australia Avenue, Sydney Olympic Park</p>
         <p>Published by the Owners Corporation, SP 91684. Based on building management notices — details may change. This page is run by the Owners Corporation, not by Waterpoint building management.</p>
+        <p>Questions or suggestions? Email <a href="mailto:towerdowner@gmail.com">towerdowner@gmail.com</a></p>
         <a href="#top">Back to top</a>
       </footer>
     </div>
@@ -299,6 +369,15 @@
           document.getElementById(btn.getAttribute('aria-controls')).hidden=false;
           if(focus) btn.focus();
         }
+        // Links elsewhere on the page can open a tab, e.g. Stay safe -> Contacts
+        document.querySelectorAll('[data-open-tab]').forEach(function(link){
+          link.addEventListener('click',function(e){
+            var btn=document.getElementById(link.getAttribute('data-open-tab'));
+            if(!btn) return;
+            e.preventDefault(); activate(btn,false);
+            document.getElementById('tab-bar').scrollIntoView({block:'start'});
+          });
+        });
         btns.forEach(function(b,i){
           b.addEventListener('click',function(){ activate(b,false); });
           b.addEventListener('keydown',function(e){
