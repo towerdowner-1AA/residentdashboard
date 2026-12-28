@@ -144,6 +144,19 @@
       .org .org-detail a{ overflow-wrap:anywhere; font-weight:600; }
       .mail-btn{ display:flex; align-items:center; justify-content:center; margin-top:12px; width:100%; background:var(--teal); color:var(--teal-ink); font-weight:700; text-decoration:none; padding:0 12px; border-radius:12px; font-size:.92rem; overflow-wrap:anywhere; text-align:center; }
       .addr-line{ margin:8px 0 0; font-size:.84rem; color:var(--muted); text-align:center; overflow-wrap:anywhere; }
+      /* Contacts: full-width stacked cards, columns only where there is room */
+      .contact-stack{ display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+      .help-grid{ display:grid; grid-template-columns:minmax(0,1fr); column-gap:24px; }
+      .help{ padding:10px 0; border-top:1px solid var(--line); }
+      .help h3{ margin:0 0 2px; font-family:inherit; font-size:.93rem; font-weight:700; }
+      .help p{ margin:0; font-size:.88rem; color:var(--muted); }
+      @media(min-width:600px){ .help-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+      @media(min-width:760px){
+        .contact-card .org-list{ grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:24px; border-top:1px solid var(--line); }
+        .contact-card .org, .contact-card .org:first-child, .contact-card .org:last-child{ border-bottom:none; padding:10px 0 0; }
+        .owners-card{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px; align-items:center; }
+        .owners-card .join{ margin:0; padding:0; border:none; }
+      }
       .note-box{ background:var(--teal-soft); border-radius:12px; padding:12px 14px; margin-top:12px; } .note-box p{ margin:0; font-size:.9rem; } .note-box strong{ display:block; }
       .card .body-text{ font-size:.93rem; margin:0 0 10px; }
       .join{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 16px; margin-top:12px; padding-top:12px; border-top:1px solid var(--line); }
@@ -191,6 +204,27 @@
       .committee-note a{ font-weight:700; overflow-wrap:anywhere; }
       footer{ margin-top:20px; color:var(--muted); font-size:.82rem; text-align:center; } footer p{ margin-bottom:4px; }
       footer a{ display:inline-flex; align-items:center; min-height:var(--tap); font-weight:700; }
+          /* Restored sections: tiles that use the full width */
+      .neighbour ul{ grid-template-columns:minmax(0,1fr); gap:8px; }
+      .neighbour li, .neighbour li:last-child{ background:var(--surface-2); border:none; border-radius:12px; padding:12px; }
+      .safety > p{ max-width:none; }
+      .safety ul{ list-style:none; padding:0; max-width:none; grid-template-columns:minmax(0,1fr); gap:8px; }
+      .safety li{ background:var(--surface); border:1px solid var(--amber-line); border-radius:12px; padding:10px 12px; }
+      .safety .verify{ max-width:none; }
+      @media(min-width:600px){ .safety ul{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+      @media(min-width:760px){ .neighbour ul{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; } }
+          /* One Contacts card, parts separated by rules */
+      .contact-card .contact-part{ border-top:2px solid var(--line); margin-top:14px; padding-top:14px; }
+      .contact-card h3{ font-family:"DM Serif Display", Georgia, serif; font-weight:400; font-size:1.12rem; margin:0; color:var(--teal); }
+      .contact-card .help h4{ margin:0 0 2px; font-size:.93rem; font-weight:700; }
+      /* Good neighbour reminders: solid teal footer band, unlike the content cards */
+      .neighbour{ margin-top:28px; background:var(--teal); color:var(--teal-ink); border-radius:var(--radius); padding:18px 16px; }
+      .neighbour h2{ font-size:1.3rem; margin:0 0 4px; }
+      .neighbour .sub{ color:inherit; font-size:.88rem; margin:0 0 6px; }
+      .neighbour ul{ gap:0 24px; }
+      .neighbour li, .neighbour li:last-child{ background:transparent; border-radius:0; border-top:1px solid; padding:10px 0 0; margin-top:8px; }
+      .neighbour p span{ color:inherit; }
+      .neighbour .dot-icon{ background:var(--teal-ink); color:var(--teal); }
     </style>
   </head>
   <body id="top">
@@ -265,23 +299,25 @@
       </section>
 
       <section class="panel" id="panel-contacts" role="tabpanel" aria-labelledby="tab-contacts" hidden>
-        <div class="two-col">
-          <div class="card">
-            <h2>Your building team</h2><p class="sub">The companies that look after Tower D.</p>
+        <div class="card contact-card">
+          <h2>Contacts</h2>
+          <section class="contact-part" aria-labelledby="residents-heading">
+            <h3 id="residents-heading">For Residents</h3><p class="sub">Where to go with building matters</p>
+            <div class="help-grid"><div class="help"><h4>Repairs and building issues</h4><p>Please use the <a href="https://app.v4.mybos.com/resident/voting-panel" target="_blank" rel="noopener">Waterpoint Building Management Portal</a>. Can’t log in? Contact the Waterpoint building manager.</p></div><div class="help"><h4>After-hours emergencies</h4><p>Call <a href="tel:+61450252500">0450 252 500</a> (emergencies only). If there is immediate danger, call 000.</p></div><div class="help"><h4>Strata matters</h4><p>Please use the <a href="https://www.lookatmystrata.com.au/730081/home" target="_blank" rel="noopener">Premium Strata Resident Portal</a>. Can’t log in? Contact your strata manager at Premium Strata.</p></div><div class="help"><h4>Living in Tower D</h4><p>Please read the <a href="#good-neighbour">good neighbour reminders</a>.</p><p>Tenants: ask your landlord or agent to pass on other matters.</p></div></div>
+          </section>
+          <section class="contact-part" aria-labelledby="team-heading">
+            <h3 id="team-heading">Your building team</h3><p class="sub">The companies that look after Tower D.</p>
             <div class="org-list">
-              <div class="org"><div class="org-label">Strata company</div><div class="org-name">Premium Strata</div><p class="org-detail"><a href="tel:+61292816440">02 9281 6440</a></p><p class="org-detail"><a href="mailto:info@premiumstrata.com.au">info@premiumstrata.com.au</a></p><p class="org-detail">Please use the <a href="https://www.lookatmystrata.com.au/730081/home" target="_blank" rel="noopener">Premium Strata Resident Portal</a>. Can’t log in? Contact your strata manager at Premium Strata.</p></div>
-              <div class="org" id="bm-contact"><div class="org-label">Building management company</div><div class="org-name">Waterpoint</div><p class="org-detail">After-hours emergencies: <a href="tel:+61450252500">0450 252 500</a> (emergencies only)</p><p class="org-detail"><a href="mailto:australiatowersbm@waterpoint.com.au">australiatowersbm@waterpoint.com.au</a></p><p class="org-detail">Please use the <a href="https://app.v4.mybos.com/resident/voting-panel" target="_blank" rel="noopener">Waterpoint Building Management Portal</a>. Can’t log in? Contact the Waterpoint building manager.</p></div>
+              <div class="org"><div class="org-label">Strata company</div><div class="org-name">Premium Strata</div><p class="org-detail"><a href="tel:+61292816440">02 9281 6440</a></p><p class="org-detail"><a href="mailto:info@premiumstrata.com.au">info@premiumstrata.com.au</a></p></div>
+              <div class="org" id="bm-contact"><div class="org-label">Building management company</div><div class="org-name">Waterpoint</div><p class="org-detail">After-hours emergencies: <a href="tel:+61450252500">0450 252 500</a> (emergencies only)</p><p class="org-detail"><a href="mailto:australiatowersbm@waterpoint.com.au">australiatowersbm@waterpoint.com.au</a></p></div>
               <div class="org"><div class="org-label">Cleaning companies</div><div class="org-name">Top Cleaning Sydney</div><p class="org-detail">Residential floors, chutes, lifts, fire stairs, ground floor garbage areas, bins and basements B1–B4.</p><div class="org-name">Fast Facilities Service</div><p class="org-detail">Lobbies, carpark and driveways, visitor parking, other buildings and landscaping.</p></div>
             </div>
-            <div class="note-box committee-note"><p><strong>Questions or suggestions for the committee?</strong>Email <a href="mailto:towerdowner@gmail.com">towerdowner@gmail.com</a>.</p></div>
-            <div class="note-box" data-has-phone hidden><p><strong>Urgent building issue?</strong>For a lift fault, water leak or fire alarm, email building management at australiatowersbm@waterpoint.com.au. If there is immediate danger, call 000.</p></div>
-            <p class="meta" data-no-phone>For urgent building matters, email building management at the address above. If there is immediate danger, call 000.</p>
-          </div>
-          <div class="card">
-            <h2>Owners' community</h2><p class="sub">Tower D Owner WhatsApp Community (owners only)</p>
-            <p class="body-text">Building updates like these are also shared in the WhatsApp community.</p>
-            <p class="body-text">Tenants: for building matters, please use the <a href="#bm-contact">building management contact details</a> on this page, or ask your landlord or agent to pass them on.</p>
-            <p class="body-text">Owner and want to join? Complete the owners' invite form. Each request is checked before an invitation is sent.</p>
+          </section>
+          <section class="contact-part owners-card" aria-labelledby="owners-heading">
+            <div>
+              <h3 id="owners-heading">For owners</h3><p class="sub">Tower D Owner WhatsApp Community (owners only)</p>
+              <p class="body-text">Building updates like these are also shared in the WhatsApp community. Want to join? Complete the owners' invite form. Each request is checked before an invitation is sent.</p>
+            </div>
             <div class="join">
               <div class="join-main">
                 <a class="btn btn-primary" id="join-btn" href="https://forms.gle/zVsB8FehUUnBa2ESA" target="_blank" rel="noopener">Request to join</a>
@@ -292,19 +328,10 @@
                 <figcaption>Scan to open the form</figcaption>
               </figure>
             </div>
-          </div>
+          </section>
         </div>
       </section>
 
-      <section class="card neighbour" id="good-neighbour" aria-labelledby="neighbour-heading">
-        <h2 id="neighbour-heading">Good neighbour reminders</h2>
-        <p class="sub">Small things that help keep Tower D pleasant for everyone. Thank you.</p>
-        <ul>
-          <li><span class="dot-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p><strong>Food waste and the large bins</strong><span>Food waste doesn't go in the large bins. Thanks for helping keep bin areas clean.</span></p></li>
-          <li><span class="dot-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p><strong>Cigarette butts</strong><span>Please take cigarette butts to a bin rather than leaving them in common areas.</span></p></li>
-          <li><span class="dot-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p><strong>Packages on event weekends</strong><span>On busy event weekends, please collect packages promptly where you can, so the lobby stays clear and parcels stay safe.</span></p></li>
-        </ul>
-      </section>
 
       <section class="safety" id="safety" aria-labelledby="safety-heading">
         <h2 id="safety-heading">Stay safe: checking contractors and visitors</h2>
@@ -317,6 +344,16 @@
         </ul>
         <p class="verify" data-has-phone hidden>To check, call building management on <a class="bm-phone-link" href="#"></a> or use the “Email building management” button at the top of this page. Details are also under <a href="#tab-bar" data-open-tab="tab-contacts">Contacts</a>.</p>
         <p class="verify" data-no-phone>To check, use the “Email building management” button at the top of this page, or see <a href="#tab-bar" data-open-tab="tab-contacts">Contacts</a>.</p>
+      </section>
+
+      <section class="neighbour" id="good-neighbour" aria-labelledby="neighbour-heading">
+        <h2 id="neighbour-heading">Good neighbour reminders</h2>
+        <p class="sub">Small things that help keep Tower D pleasant for everyone. Thank you.</p>
+        <ul>
+          <li><span class="dot-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p><strong>Food waste and the large bins</strong><span>Food waste doesn't go in the large bins. Thanks for helping keep bin areas clean.</span></p></li>
+          <li><span class="dot-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p><strong>Cigarette butts</strong><span>Please take cigarette butts to a bin rather than leaving them in common areas.</span></p></li>
+          <li><span class="dot-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5l3.5 3.5 7-8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p><strong>Packages on event weekends</strong><span>On busy event weekends, please collect packages promptly where you can, so the lobby stays clear and parcels stay safe.</span></p></li>
+        </ul>
       </section>
 
       <footer>
